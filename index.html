@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bianca Pereira - Portfólio</title>
+
+  <!-- Folha de estilos principal do site -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== CABEÇALHO E MENU DE NAVEGAÇÃO ========== -->
+  <header id="header">
+    <div class="header-container">
+      <!-- Logo / nome do site -->
+      <a href="#sobre" class="logo">Bianca<span>Dev</span></a>
+
+      <!-- Botão hambúrguer para menu responsivo em dispositivos móveis -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <!-- Menu de navegação com links âncora para cada seção -->
+      <nav id="navMenu" class="nav-menu">
+        <ul>
+          <li><a href="#sobre" class="nav-link active">Sobre mim</a></li>
+          <li><a href="#formacao" class="nav-link">Formação</a></li>
+          <li><a href="#portfolio" class="nav-link">Portfólio</a></li>
+          <li><a href="#contato" class="nav-link">Contato</a></li>
+        </ul>
+      </nav>
+
+      <!-- Botão para alternar entre tema claro e escuro -->
+      <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+        <span class="theme-icon" id="themeIcon">&#9790;</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== SEÇÃO 1: SOBRE MIM ========== -->
+  <section id="sobre" class="section section-sobre">
+    <div class="container">
+      <h2 class="section-title">Sobre mim</h2>
+
+      <div class="sobre-content">
+        <!-- Foto de perfil -->
+        <div class="sobre-img">
+          <img src="img/me.jpg" alt="Foto de Bianca Pereira" class="avatar-foto">
+        </div>
+
+        <!-- Informações pessoais e apresentação -->
+        <div class="sobre-texto">
+          <h3>Olá, eu sou <span class="destaque">Bianca Pereira</span>!</h3>
+          <p>
+            A curiosidade e a busca constante por aprendizado sempre fizeram parte da minha
+            trajetória. Ao longo dos anos, desenvolvi grande interesse por tecnologia,
+            especialmente pela forma como ela pode simplificar processos, resolver problemas
+            e gerar impacto positivo no dia a dia das pessoas.
+          </p>
+          <p>
+            Minha formação em Psicologia contribuiu para o desenvolvimento de habilidades como
+            comunicação, escuta ativa, análise de cenários complexos e compreensão das necessidades
+            humanas. Essas competências complementam minha atual formação em Análise e
+            Desenvolvimento de Sistemas, área na qual venho aprofundando conhecimentos e
+            construindo novos desafios profissionais.
+          </p>
+          <p>
+            Tenho interesse especial por desenvolvimento web, automação de processos e criação
+            de soluções que unam tecnologia, eficiência e experiência do usuário. Atualmente,
+            busco desenvolver continuamente minhas habilidades técnicas por meio de estudos e
+            projetos práticos, com foco em tecnologias como HTML, CSS, JavaScript, Python e
+            computação em nuvem.
+          </p>
+
+          <!-- Lista de hobbies e interesses -->
+          <div class="hobbies">
+            <h4>Hobbies e Interesses</h4>
+            <ul>
+              <li>Desenvolvimento de aplicativos Web e mobile</li>
+              <li>Estudo de novas linguagens de programação</li>
+              <li>Games</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SEÇÃO 2: FORMAÇÃO ========== -->
+  <section id="formacao" class="section section-formacao">
+    <div class="container">
+      <h2 class="section-title">Formação</h2>
+
+      <!-- Linha do tempo com formação acadêmica -->
+      <div class="timeline">
+
+        <!-- Formação atual em Tecnologia -->
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">Ago 2025 - Fev 2028</span>
+            <h3>Superior - Tecnólogo, Análise e Desenvolvimento de Sistemas</h3>
+            <p>UNINTER Centro Universitário Internacional</p>
+            <p>Formação com foco em desenvolvimento web, automação de processos e criação de soluções que unam tecnologia, eficiência e experiência do usuário.</p>
+          </div>
+        </div>
+
+        <!-- Formação em Psicologia -->
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2018 - 2024</span>
+            <h3>Bacharelado, Psicologia</h3>
+            <p>UFTM - Universidade Federal do Triângulo Mineiro</p>
+            <p>Formação que contribuiu para habilidades de comunicação, escuta ativa, análise de cenários e compreensão das necessidades humanas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Idiomas -->
+      <div class="idiomas">
+        <h3>Idiomas</h3>
+        <div class="idiomas-grid">
+          <div class="idioma-card">
+            <h4>Português</h4>
+            <div class="barra-progresso">
+              <div class="progresso" style="width: 100%"></div>
+            </div>
+            <span>Nativo</span>
+          </div>
+          <div class="idioma-card">
+            <h4>Inglês</h4>
+            <div class="barra-progresso">
+              <div class="progresso" style="width: 60%"></div>
+            </div>
+            <span>Intermediário</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SEÇÃO 3: PORTFÓLIO ========== -->
+  <section id="portfolio" class="section section-portfolio">
+    <div class="container">
+      <h2 class="section-title">Portfólio</h2>
+      <p class="section-descricao">Confira alguns dos meus projetos mais recentes.</p>
+
+      <!-- Grade de projetos do portfólio -->
+      <div class="portfolio-grid">
+
+        <!-- Projeto 1: Kakeibo App -->
+        <div class="projeto-card">
+          <div class="projeto-img">
+            <div class="projeto-placeholder">
+              <span>&#128178;</span>
+            </div>
+          </div>
+          <div class="projeto-info">
+            <h3>Kakeibo App</h3>
+            <p>Aplicativo Android para gerenciamento financeiro pessoal utilizando o método japonês Kakeibo. Desenvolvido com Kotlin, Jetpack Compose e Room.</p>
+            <div class="projeto-tags">
+              <span class="tag">Kotlin</span>
+              <span class="tag">Android</span>
+              <span class="tag">Jetpack Compose</span>
+            </div>
+            <a href="https://github.com/biancapereira-hub/kakeibo-app" target="_blank" class="btn-projeto">Ver no GitHub</a>
+          </div>
+        </div>
+
+        <!-- Projeto 2: Precificador E-commerce -->
+        <div class="projeto-card">
+          <div class="projeto-img">
+            <div class="projeto-placeholder">
+              <span>&#128722;</span>
+            </div>
+          </div>
+          <div class="projeto-info">
+            <h3>Precificador E-commerce</h3>
+            <p>Ferramenta para cálculo de precificação de produtos em lojas online, auxiliando empreendedores na definição de preços competitivos.</p>
+            <div class="projeto-tags">
+              <span class="tag">Web</span>
+              <span class="tag">JavaScript</span>
+            </div>
+            <a href="https://github.com/biancapereira-hub/precificador-ecommerce" target="_blank" class="btn-projeto">Ver no GitHub</a>
+          </div>
+        </div>
+
+        <!-- Projeto 3: Portfólio pessoal (este site) -->
+        <div class="projeto-card">
+          <div class="projeto-img">
+            <div class="projeto-placeholder">
+              <span>&#127760;</span>
+            </div>
+          </div>
+          <div class="projeto-info">
+            <h3>Portfólio Pessoal</h3>
+            <p>Este próprio site! Desenvolvido com HTML5, CSS3 e JavaScript puro, sem utilização de frameworks. Publicado no GitHub Pages.</p>
+            <div class="projeto-tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+            </div>
+            <a href="https://github.com/biancapereira-hub/portfolio-bianca" target="_blank" class="btn-projeto">Ver no GitHub</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SEÇÃO 4: CONTATO ========== -->
+  <section id="contato" class="section section-contato">
+    <div class="container">
+      <h2 class="section-title">Contato</h2>
+      <p class="section-descricao">Entre em contato comigo preenchendo o formulário abaixo.</p>
+
+      <div class="contato-content">
+        <!-- Formulário de contato com validação em JavaScript -->
+        <form id="formContato" class="form-contato" novalidate>
+
+          <!-- Campo Nome -->
+          <div class="form-grupo">
+            <label for="nome">Nome <span class="obrigatorio">*</span></label>
+            <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" required>
+            <span class="erro-msg" id="erroNome"></span>
+          </div>
+
+          <!-- Campo E-mail com validação de formato -->
+          <div class="form-grupo">
+            <label for="email">E-mail <span class="obrigatorio">*</span></label>
+            <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+            <span class="erro-msg" id="erroEmail"></span>
+          </div>
+
+          <!-- Campo Mensagem -->
+          <div class="form-grupo">
+            <label for="mensagem">Mensagem <span class="obrigatorio">*</span></label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem aqui..." required></textarea>
+            <span class="erro-msg" id="erroMensagem"></span>
+          </div>
+
+          <!-- Botão de envio do formulário -->
+          <button type="submit" class="btn-enviar">Enviar Mensagem</button>
+        </form>
+
+        <!-- Informações de contato complementares -->
+        <div class="contato-info">
+          <div class="info-item">
+            <span class="info-icon">&#9993;</span>
+            <div>
+              <h4>E-mail</h4>
+              <p>biancapereiratech@gmail.com</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">&#128205;</span>
+            <div>
+              <h4>Localização</h4>
+              <p>São Carlos, São Paulo, Brasil</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">&#128279;</span>
+            <div>
+              <h4>GitHub</h4>
+              <a href="https://github.com/biancapereira-hub" target="_blank">github.com/biancapereira-hub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MODAL DE CONFIRMAÇÃO DE ENVIO ========== -->
+  <!-- Modal exibido após envio bem-sucedido do formulário -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <span class="modal-icon">&#10004;</span>
+      <h3>Mensagem enviada com sucesso!</h3>
+      <p>Obrigada por entrar em contato. Responderei o mais breve possível.</p>
+      <button class="btn-modal" id="btnFecharModal">Fechar</button>
+    </div>
+  </div>
+
+  <!-- ========== RODAPÉ ========== -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Bianca Pereira. Todos os direitos reservados.</p>
+      <p>Desenvolvido com HTML5, CSS3 e JavaScript</p>
+    </div>
+  </footer>
+
+  <!-- Script principal do site -->
+  <script src="js/script.js"></script>
+</body>
+</html>

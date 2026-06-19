@@ -1,0 +1,860 @@
+/* ============================================
+   VARIÁVEIS CSS - TEMA CLARO (padrão)
+   Define as cores base do site para fácil
+   alternância entre tema claro e escuro.
+   ============================================ */
+:root {
+  --cor-primaria: #00bcd4;
+  --cor-primaria-hover: #0097a7;
+  --cor-fundo: #f5f6fa;
+  --cor-fundo-alt: #ffffff;
+  --cor-texto: #2d3436;
+  --cor-texto-secundario: #636e72;
+  --cor-borda: #dfe6e9;
+  --cor-header: rgba(255, 255, 255, 0.95);
+  --cor-sombra: rgba(0, 0, 0, 0.08);
+  --cor-card: #ffffff;
+  --cor-input: #ffffff;
+  --cor-input-borda: #dfe6e9;
+  --cor-erro: #d63031;
+  --cor-sucesso: #00b894;
+}
+
+/* ============================================
+   VARIÁVEIS CSS - TEMA ESCURO
+   Aplicado quando a classe .tema-escuro
+   é adicionada ao <body> via JavaScript.
+   ============================================ */
+body.tema-escuro {
+  --cor-primaria: #4dd0e1;
+  --cor-primaria-hover: #00bcd4;
+  --cor-fundo: #1a1a2e;
+  --cor-fundo-alt: #16213e;
+  --cor-texto: #e0e0e0;
+  --cor-texto-secundario: #b0b0b0;
+  --cor-borda: #2d3436;
+  --cor-header: rgba(26, 26, 46, 0.95);
+  --cor-sombra: rgba(0, 0, 0, 0.3);
+  --cor-card: #16213e;
+  --cor-input: #1a1a2e;
+  --cor-input-borda: #2d3436;
+}
+
+/* ============================================
+   RESET E ESTILOS GLOBAIS
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* Rolagem suave ao clicar nos links âncora */
+  scroll-padding-top: 80px; /* Compensa a altura do header fixo */
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Container geral para limitar largura do conteúdo */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ============================================
+   CABEÇALHO E NAVEGAÇÃO
+   Menu fixo no topo com efeito de sombra
+   ============================================ */
+#header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--cor-header);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px var(--cor-sombra);
+  z-index: 1000;
+  transition: background-color 0.3s ease;
+}
+
+.header-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+/* Logo no cabeçalho */
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cor-texto);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.logo span {
+  color: var(--cor-primaria);
+}
+
+/* Estilos do menu de navegação */
+.nav-menu ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--cor-texto-secundario);
+  font-weight: 500;
+  font-size: 0.95rem;
+  position: relative;
+  padding: 5px 0;
+  transition: color 0.3s ease;
+}
+
+/* Sublinhado animado ao passar o mouse no link */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--cor-primaria);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--cor-primaria);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ============================================
+   BOTÃO HAMBÚRGUER (Menu responsivo mobile)
+   Visível apenas em telas menores que 768px
+   ============================================ */
+.menu-toggle {
+  display: none; /* Oculto em telas grandes */
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  z-index: 1100;
+}
+
+.menu-toggle .bar {
+  width: 25px;
+  height: 3px;
+  background-color: var(--cor-texto);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* Animação do X quando o menu está aberto */
+.menu-toggle.active .bar:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 6px);
+}
+
+.menu-toggle.active .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active .bar:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -6px);
+}
+
+/* ============================================
+   BOTÃO DE ALTERNÂNCIA DE TEMA (Claro/Escuro)
+   ============================================ */
+.theme-toggle {
+  background: none;
+  border: 2px solid var(--cor-borda);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--cor-texto);
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+/* ============================================
+   SEÇÕES DO SITE
+   Espaçamento e estilos comuns a todas as seções
+   ============================================ */
+.section {
+  padding: 100px 0 60px;
+  min-height: 100vh;
+}
+
+.section-title {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 15px;
+  color: var(--cor-texto);
+  position: relative;
+}
+
+/* Linha decorativa abaixo do título da seção */
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background-color: var(--cor-primaria);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.section-descricao {
+  text-align: center;
+  color: var(--cor-texto-secundario);
+  margin-bottom: 40px;
+  font-size: 1.05rem;
+}
+
+/* Fundo alternado entre seções para distinção visual */
+.section-formacao,
+.section-contato {
+  background-color: var(--cor-fundo-alt);
+}
+
+/* ============================================
+   SEÇÃO SOBRE MIM
+   Layout com imagem à esquerda e texto à direita
+   ============================================ */
+.sobre-content {
+  display: flex;
+  gap: 50px;
+  align-items: flex-start;
+  margin-top: 40px;
+}
+
+/* Placeholder circular para foto de perfil */
+.avatar-placeholder {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cor-primaria), #4dd0e1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #ffffff;
+  box-shadow: 0 8px 25px var(--cor-sombra);
+}
+
+/* Foto de perfil circular */
+.avatar-foto {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 8px 25px var(--cor-sombra);
+}
+
+.sobre-texto h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+.destaque {
+  color: var(--cor-primaria);
+}
+
+.sobre-texto p {
+  color: var(--cor-texto-secundario);
+  margin-bottom: 15px;
+  text-align: justify;
+}
+
+/* Estilo da lista de hobbies */
+.hobbies {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: var(--cor-card);
+  border-radius: 10px;
+  border-left: 4px solid var(--cor-primaria);
+  box-shadow: 0 2px 10px var(--cor-sombra);
+}
+
+.hobbies h4 {
+  margin-bottom: 10px;
+  color: var(--cor-primaria);
+}
+
+.hobbies ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.hobbies li {
+  padding: 5px 0;
+  color: var(--cor-texto-secundario);
+  position: relative;
+  padding-left: 20px;
+}
+
+/* Marcador customizado para cada hobby */
+.hobbies li::before {
+  content: '\25B8'; /* Triângulo pequeno */
+  position: absolute;
+  left: 0;
+  color: var(--cor-primaria);
+}
+
+/* ============================================
+   SEÇÃO FORMAÇÃO - LINHA DO TEMPO
+   Layout vertical com marcadores e conteúdo
+   ============================================ */
+.timeline {
+  position: relative;
+  max-width: 700px;
+  margin: 40px auto;
+  padding-left: 40px;
+}
+
+/* Linha vertical da timeline */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--cor-primaria);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+/* Marcador circular na timeline */
+.timeline-marker {
+  position: absolute;
+  left: -33px;
+  top: 5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--cor-primaria);
+  border: 3px solid var(--cor-fundo);
+}
+
+/* Card de conteúdo da formação */
+.timeline-content {
+  background-color: var(--cor-card);
+  padding: 20px 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px var(--cor-sombra);
+  transition: transform 0.3s ease;
+}
+
+.timeline-content:hover {
+  transform: translateX(5px);
+}
+
+.timeline-date {
+  color: var(--cor-primaria);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.timeline-content h3 {
+  margin: 8px 0 5px;
+  font-size: 1.1rem;
+}
+
+.timeline-content p {
+  color: var(--cor-texto-secundario);
+  font-size: 0.95rem;
+}
+
+/* ============================================
+   IDIOMAS - Barras de progresso
+   ============================================ */
+.idiomas {
+  max-width: 700px;
+  margin: 50px auto 0;
+}
+
+.idiomas h3 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 1.3rem;
+}
+
+.idiomas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.idioma-card {
+  background-color: var(--cor-card);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 10px var(--cor-sombra);
+}
+
+.idioma-card h4 {
+  margin-bottom: 10px;
+  color: var(--cor-texto);
+}
+
+/* Barra de progresso para nível do idioma */
+.barra-progresso {
+  width: 100%;
+  height: 8px;
+  background-color: var(--cor-borda);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progresso {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cor-primaria), #4dd0e1);
+  border-radius: 4px;
+  transition: width 0.8s ease;
+}
+
+.idioma-card span {
+  font-size: 0.85rem;
+  color: var(--cor-texto-secundario);
+}
+
+/* ============================================
+   SEÇÃO PORTFÓLIO - Grade de projetos
+   ============================================ */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 20px;
+}
+
+/* Card individual de cada projeto */
+.projeto-card {
+  background-color: var(--cor-card);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px var(--cor-sombra);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.projeto-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px var(--cor-sombra);
+}
+
+/* Placeholder visual para imagem do projeto */
+.projeto-placeholder {
+  height: 180px;
+  background: linear-gradient(135deg, var(--cor-primaria), #4dd0e1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+
+.projeto-info {
+  padding: 20px;
+}
+
+.projeto-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.projeto-info p {
+  color: var(--cor-texto-secundario);
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+}
+
+/* Tags de tecnologias utilizadas no projeto */
+.projeto-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.tag {
+  background-color: var(--cor-fundo);
+  color: var(--cor-primaria);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Botão para acessar o projeto no GitHub */
+.btn-projeto {
+  display: inline-block;
+  padding: 8px 20px;
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.btn-projeto:hover {
+  background-color: var(--cor-primaria-hover);
+}
+
+/* ============================================
+   SEÇÃO CONTATO - Formulário e informações
+   ============================================ */
+.contato-content {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Formulário de contato */
+.form-contato {
+  background-color: var(--cor-card);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px var(--cor-sombra);
+}
+
+/* Grupo de campo do formulário */
+.form-grupo {
+  margin-bottom: 20px;
+}
+
+.form-grupo label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: var(--cor-texto);
+}
+
+.obrigatorio {
+  color: var(--cor-erro);
+}
+
+/* Estilos dos inputs e textarea */
+.form-grupo input,
+.form-grupo textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid var(--cor-input-borda);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  background-color: var(--cor-input);
+  color: var(--cor-texto);
+  transition: border-color 0.3s ease;
+}
+
+.form-grupo input:focus,
+.form-grupo textarea:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+}
+
+/* Borda vermelha quando campo tem erro de validação */
+.form-grupo input.input-erro,
+.form-grupo textarea.input-erro {
+  border-color: var(--cor-erro);
+}
+
+/* Mensagem de erro abaixo do campo */
+.erro-msg {
+  display: block;
+  color: var(--cor-erro);
+  font-size: 0.85rem;
+  margin-top: 5px;
+  min-height: 20px;
+}
+
+/* Botão de envio do formulário */
+.btn-enviar {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-enviar:hover {
+  background-color: var(--cor-primaria-hover);
+  transform: translateY(-2px);
+}
+
+/* Informações de contato ao lado do formulário */
+.contato-info {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background-color: var(--cor-card);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px var(--cor-sombra);
+}
+
+.info-icon {
+  font-size: 1.5rem;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--cor-primaria), #4dd0e1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.info-item h4 {
+  margin-bottom: 3px;
+}
+
+.info-item p,
+.info-item a {
+  color: var(--cor-texto-secundario);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.info-item a:hover {
+  color: var(--cor-primaria);
+}
+
+/* ============================================
+   MODAL DE CONFIRMAÇÃO
+   Exibido após envio bem-sucedido do formulário
+   ============================================ */
+.modal-overlay {
+  display: none; /* Oculto por padrão */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Quando o modal está ativo */
+.modal-overlay.ativo {
+  display: flex;
+}
+
+.modal {
+  background-color: var(--cor-card);
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  animation: modalEntrada 0.3s ease;
+}
+
+/* Animação de entrada do modal */
+@keyframes modalEntrada {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-icon {
+  font-size: 3rem;
+  color: var(--cor-sucesso);
+  display: block;
+  margin-bottom: 15px;
+}
+
+.modal h3 {
+  margin-bottom: 10px;
+  color: var(--cor-texto);
+}
+
+.modal p {
+  color: var(--cor-texto-secundario);
+  margin-bottom: 20px;
+}
+
+.btn-modal {
+  padding: 10px 30px;
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-modal:hover {
+  background-color: var(--cor-primaria-hover);
+}
+
+/* ============================================
+   RODAPÉ
+   ============================================ */
+footer {
+  background-color: var(--cor-fundo-alt);
+  text-align: center;
+  padding: 25px 0;
+  border-top: 1px solid var(--cor-borda);
+}
+
+footer p {
+  color: var(--cor-texto-secundario);
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+/* ============================================
+   RESPONSIVIDADE - Telas menores que 768px
+   Adaptação do layout para dispositivos móveis
+   ============================================ */
+@media (max-width: 768px) {
+
+  /* Exibir botão hambúrguer em telas pequenas */
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* Menu mobile em tela cheia */
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background-color: var(--cor-fundo-alt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: right 0.3s ease;
+    box-shadow: -5px 0 15px var(--cor-sombra);
+    z-index: 1050;
+  }
+
+  /* Menu aberto (classe adicionada via JavaScript) */
+  .nav-menu.aberto {
+    right: 0;
+  }
+
+  .nav-menu ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .nav-link {
+    font-size: 1.2rem;
+  }
+
+  /* Seção Sobre: empilhar conteúdo verticalmente */
+  .sobre-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .sobre-texto h3 {
+    text-align: center;
+  }
+
+  .hobbies {
+    text-align: left;
+  }
+
+  /* Idiomas: uma coluna */
+  .idiomas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Contato: empilhar formulário e informações */
+  .contato-content {
+    grid-template-columns: 1fr;
+  }
+
+  /* Seções com menor padding */
+  .section {
+    padding: 80px 0 40px;
+  }
+}
+
+/* Telas muito pequenas (até 480px) */
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 1.6rem;
+  }
+
+  .avatar-placeholder {
+    width: 150px;
+    height: 150px;
+    font-size: 2.5rem;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-container {
+    padding: 0 15px;
+  }
+}
